@@ -1,0 +1,10 @@
+node_modules/
+dist/
+site/
+portable/
+*.sqlite*
+*.db*
+geartern-*.json
+geartern-*.csv
+.DS_Store
+test-results/
