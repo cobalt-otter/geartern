@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gpue2eImisnalvNpkIv7f87Y3BbRDpYnjYv9EHN9nyY='; style-src 'sha256-UugR7SxhY4/rLYoByAhE9JqwkC4OvSigETztr/wx7Bk='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<!--
+MIT License
+
+Copyright (c) 2026 cobalt-otter
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<title>GearTern · Equipment desk</title><link rel="icon" href="data:,"><style>:root {
+  --ink: #142f29;
+  --dim: #53665e;
+  --pine: #124739;
+  --deep: #102f29;
+  --accent: #d5f47a;
+  --paper: #f6f7f2;
+  --soft: #e7f2eb;
+  --rust: #9b421b;
+  --line: #dde4dc;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.5;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+.actions,
+.line,
+.tools,
+.brand,
+nav,
+.queue-controls,
+.card-head,
+.card-bottom,
+.flag,
+.heading,
+.row,
+.tile,
+.direction,
+.shortage,
+.queue-row,
+.mast,
+.hero-time,
+.sheet-head,
+.option,
+.tick,
+.legend,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button {
+  appearance: none;
+  justify-content: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  background: white;
+  border: 1px solid #c6d4cb;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  min-height: 40px;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+  gap: 7px;
+}
+button:hover {
+  background: #f4f8ee;
+  border-color: #659583;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+:focus-visible {
+  outline: 3px solid #03937e;
+  outline-offset: 3px;
+}
+header :focus-visible {
+  outline-color: var(--accent);
+}
+.solid {
+  background: var(--pine);
+  color: white;
+  border: 1px solid var(--pine);
+  padding: 12px 18px;
+}
+.solid:hover {
+  background: #23634e;
+}
+.soft {
+  background: var(--soft);
+  color: #185342;
+  border-color: transparent;
+}
+.soft:hover {
+  background: #d4e8d9;
+}
+.ghost,
+.plain {
+  color: var(--pine);
+  border: 0;
+  background: none;
+  padding: 8px 5px;
+}
+.ghost {
+  width: 40px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.ghost:hover,
+.plain:hover {
+  background: var(--soft);
+}
+.danger,
+.rust {
+  color: var(--rust);
+}
+.ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.wrap {
+  width: min(1192px, 92%);
+  margin: auto;
+}
+header {
+  background: var(--deep);
+  color: #fff;
+}
+.mast {
+  min-height: 74px;
+  gap: 5%;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 1.62rem;
+  letter-spacing: -1px;
+  font-weight: 750;
+  gap: 6px;
+}
+nav {
+  gap: 4px;
+}
+nav button,
+.tools button {
+  color: #dee9e5;
+  min-height: 42px;
+  background: none;
+  border: 1px solid transparent;
+  padding: 10px 14px;
+}
+nav button:hover,
+.tools button:hover {
+  background: #245043;
+  border-color: transparent;
+}
+nav [aria-current] {
+  background: #305548;
+  color: white;
+  border-color: #477060;
+}
+nav [aria-current] .ico {
+  color: var(--accent);
+}
+.tools {
+  margin-left: auto;
+}
+.lang {
+  border-color: #537264 !important;
+  font-weight: 500;
+}
+.strip {
+  background: #e6eee4;
+  border-bottom: 1px solid #d6e2d6;
+  color: #365447;
+  font-size: 0.86rem;
+}
+.strip .line {
+  min-height: 42px;
+}
+.strip button {
+  font-size: inherit;
+  margin-left: auto;
+}
+.strip .ico {
+  width: 15px;
+}
+.dot {
+  background: #488364;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+main {
+  padding: 33px 0 16px;
+}
+.heading,
+.card-head,
+.card-bottom,
+.sheet-head {
+  justify-content: space-between;
+}
+.heading {
+  margin-bottom: 25px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+}
+h2 {
+  font-size: 1.32rem;
+}
+h3 {
+  font-size: 1.1rem;
+}
+.sub,
+.muted,
+small,
+footer,
+.files p {
+  color: var(--dim);
+}
+.sub {
+  margin-top: 7px;
+  font-size: 0.95rem;
+}
+.sub span {
+  margin: 0 3px;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.actions .solid {
+  min-height: 44px;
+}
+small {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+b,
+code,
+small,
+p,
+.option,
+li {
+  overflow-wrap: anywhere;
+}
+code,
+.when,
+.ticks,
+.sub {
+  font-variant-numeric: tabular-nums;
+}
+code {
+  font-size: 0.86rem;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+}
+.grid,
+.kit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+  gap: 22px;
+  align-items: start;
+}
+.kit-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+.stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 2px 4px #1c372407;
+  overflow: hidden;
+  min-width: 0;
+}
+.hero {
+  isolation: isolate;
+  color: white;
+  background: radial-gradient(ellipse at 95% 60%, #27564a, transparent 65%), #163d33;
+  position: relative;
+  padding: 23px 43% 24px 26px;
+  min-height: 177px;
+  overflow: hidden;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#afd9b839 0.9px, transparent 1px);
+  background-size: 15px 15px;
+  mask-image: linear-gradient(90deg, transparent 32%, black);
+  z-index: -2;
+}
+.camera-art {
+  width: 46%;
+  position: absolute;
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.hero h2 {
+  font-size: 1.92rem;
+  margin: 13px 0 4px;
+  letter-spacing: -0.035em;
+}
+.hero p {
+  color: #d6e7dd;
+  font-size: 0.91rem;
+}
+.hero-time {
+  font-size: 0.95rem;
+  font-weight: 550;
+  margin-top: 14px;
+  gap: 6px;
+}
+.hero-time .ico {
+  width: 16px;
+}
+.flag,
+.badge,
+.count {
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.35;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.flag {
+  background: #ffd6a9;
+  color: #70330f;
+  gap: 5px;
+}
+.clearflag {
+  background: var(--accent);
+  color: var(--deep);
+}
+.flag .ico {
+  width: 15px;
+  height: 15px;
+}
+.clear > p {
+  padding: 25px;
+}
+.parts {
+  padding: 0 25px;
+}
+.shortage,
+.row,
+.queue-row {
+  gap: 15px;
+  min-height: 96px;
+  padding: 17px 0;
+}
+.shortage + .shortage,
+.row + .row,
+.queue-row + .queue-row,
+.card-bottom,
+.loan-items {
+  border-top: 1px solid var(--line);
+}
+.row {
+  padding: 15px 22px;
+  min-height: 74px;
+}
+.row .grow,
+.shortage .grow,
+.queue-row .grow {
+  display: grid;
+  gap: 2px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.tile,
+.direction {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  background: #f2f4ee;
+  border: 1px solid #e3e8de;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+.tile .ico {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.55;
+}
+.shortage button {
+  min-width: 88px;
+}
+.suggest {
+  color: var(--dim);
+  font-size: 0.84rem;
+}
+.suggest:has(svg) {
+  color: var(--pine);
+  font-weight: 550;
+}
+.suggest .ico {
+  margin-right: 5px;
+  width: 14px;
+}
+.card-bottom {
+  padding: 9px 24px;
+  background: #fbfcf9;
+  font-size: 0.92rem;
+}
+.card-bottom .plain,
+.card-head .plain {
+  flex-direction: row-reverse;
+  font-size: 0.9rem;
+}
+.card-head {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.count {
+  background: #eff3ec;
+  padding: 3px 8px;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+.queue-row {
+  margin: 0 24px;
+  min-height: 101px;
+}
+.when {
+  width: 78px;
+  flex-shrink: 0;
+}
+.when b {
+  font-size: 1.11rem;
+}
+.when small {
+  font-size: 0.81rem;
+  margin-top: 1px;
+}
+.direction {
+  border-radius: 50%;
+  background: #e8f1f7;
+  border: 0;
+  color: #315f7c;
+  width: 36px;
+  height: 36px;
+}
+.direction.return {
+  background: #fff0d9;
+  color: #a04912;
+}
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.queue-controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 130px;
+}
+.badge {
+  background: #edf0ee;
+  color: #465750;
+}
+.badge.held,
+.badge.out,
+.badge.partial {
+  background: #e7f1fa;
+  color: #225077;
+}
+.badge.late,
+.badge.missed,
+.badge.missing,
+.badge.service,
+.badge.lost,
+.badge.risk {
+  color: #90380e;
+  background: #fff0de;
+}
+.badge.ready {
+  color: #1e6648;
+  background: #e6f5ec;
+}
+.timeline {
+  margin-top: 22px;
+  padding-bottom: 18px;
+}
+.timeline .card-head {
+  border: 0;
+  padding-bottom: 9px;
+}
+.legend {
+  margin-left: auto;
+  margin-right: 15px;
+  gap: 20px;
+  color: var(--dim);
+  font-size: 0.86rem;
+}
+.legend span:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: #316451;
+  margin-right: 6px;
+}
+.legend span + span:before {
+  background: #aeccf0;
+}
+.ticks,
+.track {
+  display: grid;
+  grid-template-columns: 117px 1fr 108px;
+  align-items: center;
+  width: 100%;
+  padding: 0 25px;
+  gap: 12px;
+  text-align: left;
+}
+.ticks {
+  font-size: 0.82rem;
+  color: var(--dim);
+  margin: 8px 0;
+}
+.ticks div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.track {
+  min-height: 35px;
+  border: 0;
+  border-radius: 0;
+}
+.track svg {
+  width: 100%;
+  height: 32px;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 7) 100%;
+}
+.track .taken {
+  fill: #316451;
+}
+.track .reserve {
+  fill: #aeccf0;
+}
+.track span:last-child,
+.ticks span:last-child {
+  text-align: right;
+}
+.search {
+  background: white;
+  border-radius: 12px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  margin-bottom: 15px;
+}
+.search input {
+  border: 0;
+  background: transparent;
+}
+.search:focus-within {
+  outline: 2px solid #03937e;
+}
+.search input:focus {
+  outline: none;
+}
+.kit,
+.files section,
+.welcome,
+.blank {
+  padding: 26px;
+}
+.kit,
+.welcome,
+.files section {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.files {
+  align-items: stretch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.files section {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 18px;
+}
+.files label {
+  width: 100%;
+}
+.welcome {
+  justify-items: center;
+  text-align: center;
+  padding: 36px;
+}
+.welcome > div:first-child {
+  background: var(--deep);
+  position: relative;
+  isolation: isolate;
+  width: 190px;
+  height: 150px;
+  border-radius: 22px;
+}
+.welcome svg.camera-art {
+  width: 100%;
+}
+footer {
+  font-size: 0.83rem;
+  padding: 16px 0 30px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+dialog {
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  width: min(600px, 94%);
+  max-height: 90dvh;
+  box-shadow: 0 22px 90px #06292040;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #112c2680;
+  backdrop-filter: blur(3px);
+}
+.sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 24px;
+}
+.sheet-head small {
+  margin-top: 5px;
+}
+.sheet-body {
+  padding: 22px 24px 26px;
+}
+.sheet-body,
+form {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sheet-body .row {
+  padding: 12px 0;
+}
+form > button {
+  justify-self: start;
+}
+input,
+select {
+  accent-color: var(--pine);
+  padding: 11px 12px;
+  border: 1px solid #bdcec4;
+  background: #fff;
+  border-radius: 9px;
+  font-size: 1rem;
+  font-weight: 450;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+label,
+legend,
+summary {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: 0;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.option,
+.tick,
+summary {
+  cursor: pointer;
+  min-height: 40px;
+}
+.option {
+  padding: 9px 4px;
+  font-weight: 450;
+}
+.option + .option {
+  border-top: 1px solid var(--line);
+}
+.option:has(:checked) {
+  color: var(--pine);
+  background: #f0f6ec;
+}
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 0;
+  margin: 0;
+}
+.picks {
+  max-height: 230px;
+  overflow: auto;
+  padding: 0 4px;
+}
+.two,
+.scan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.scan {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+details {
+  border-block: 1px solid var(--line);
+  padding: 6px 0;
+}
+details[open] {
+  padding-bottom: 14px;
+}
+summary {
+  line-height: 40px;
+  color: var(--pine);
+}
+details label + label {
+  margin: 12px 0;
+}
+ol {
+  padding-left: 22px;
+  margin: 0;
+}
+li + li {
+  margin-top: 11px;
+}
+.impact,
+.warning,
+#fault:not(:empty),
+#sync:not(:empty) {
+  border-radius: 10px;
+  background: #eef5ee;
+  padding: 14px 16px;
+}
+.impact small {
+  margin-top: 5px;
+}
+.warning,
+#fault:not(:empty),
+#sync:not(:empty) {
+  background: #fff1de;
+  color: #86350c;
+  overflow-wrap: anywhere;
+}
+.warning + .warning {
+  margin-top: 6px;
+}
+#fault:empty {
+  display: none;
+}
+#fault {
+  scroll-margin-top: 120px;
+}
+#sync:not(:empty) {
+  border-radius: 0;
+  text-align: center;
+}
+#sync button,
+#fault button {
+  display: inline-flex;
+  margin: 4px 10px;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--deep);
+  color: white;
+  padding: 12px 19px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+#slip {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .mast {
+    gap: 1%;
+  }
+  nav button,
+  .tools button {
+    padding: 9px;
+  }
+  .grid {
+    gap: 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .queue-row {
+    margin: 0 16px;
+    gap: 10px;
+  }
+  .when {
+    width: 62px;
+  }
+  .queue .direction {
+    display: none;
+  }
+  .parts {
+    padding: 0 19px;
+  }
+  .hero {
+    padding-left: 20px;
+  }
+  .hero h2 {
+    font-size: 1.63rem;
+  }
+  .hero-time {
+    font-size: 0.88rem;
+  }
+  .shortage {
+    gap: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .mast {
+    flex-wrap: wrap;
+    padding: 13px 0 8px;
+    row-gap: 9px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  nav button {
+    flex: 1;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .queue .direction {
+    display: flex;
+  }
+  .camera-art {
+    width: min(43%, 250px);
+  }
+  .hero {
+    padding-right: 42%;
+  }
+  .wrap {
+    width: min(93%, 760px);
+  }
+  .ticks,
+  .track {
+    grid-template-columns: 86px 1fr 91px;
+    padding: 0 16px;
+  }
+}
+@media (max-width: 620px) {
+  :root {
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 1.42rem;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  .tools {
+    gap: 6px;
+  }
+  .tools button {
+    min-height: 36px;
+  }
+  nav {
+    gap: 0;
+  }
+  nav button {
+    flex-direction: column;
+    padding: 6px 1px;
+    gap: 5px;
+    letter-spacing: -0.02em;
+    font-size: 0.79rem;
+    flex: auto;
+  }
+  nav button .ico {
+    width: 17px;
+    height: 17px;
+  }
+  .strip span:not(.dot) {
+    font-size: 0;
+  }
+  .strip span:not(.dot):after {
+    font-size: 0.8rem;
+    content: '·  Tab only';
+  }
+  :lang(zh) .strip span:not(.dot):after {
+    content: '· 仅本页';
+  }
+  .strip:has([data-act='reload']) span:not(.dot):after {
+    content: none;
+  }
+  main {
+    padding-top: 23px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 1.79rem;
+  }
+  .heading .sub {
+    font-size: 0.88rem;
+  }
+  .heading .solid {
+    font-size: 0.94rem;
+    padding: 9px 12px;
+  }
+  .hero {
+    padding: 19px 38% 18px 17px;
+    min-height: 153px;
+  }
+  .hero h2 {
+    font-size: 1.54rem;
+    margin-top: 11px;
+  }
+  .hero-time {
+    margin-top: 10px;
+    gap: 4px;
+  }
+  .camera-art {
+    right: -3%;
+    width: 43%;
+  }
+  .shortage .tile,
+  .row .tile {
+    display: none;
+  }
+  .parts {
+    padding: 0 16px;
+  }
+  .shortage,
+  .row,
+  .queue-row {
+    gap: 9px;
+    padding: 14px 0;
+  }
+  .row {
+    padding: 13px;
+  }
+  .shortage {
+    min-height: 90px;
+  }
+  .card-head,
+  .card-bottom {
+    padding: 10px 15px;
+  }
+  .card-head h2 {
+    font-size: 1.2rem;
+  }
+  .queue .direction {
+    display: none;
+  }
+  .queue-row {
+    min-height: 90px;
+  }
+  .queue-controls {
+    max-width: 92px;
+  }
+  .queue-controls button {
+    padding: 8px 9px;
+  }
+  .when {
+    width: 55px;
+  }
+  .timeline .card-head {
+    flex-wrap: wrap;
+  }
+  .legend {
+    order: 3;
+    width: 100%;
+  }
+  .track,
+  .ticks {
+    gap: 6px;
+    grid-template-columns: 69px 1fr 73px;
+    padding: 0 10px;
+  }
+  .ticks div {
+    font-size: 0.74rem;
+  }
+  .ticks div span:nth-child(even) {
+    visibility: hidden;
+  }
+  .ticks div span {
+    white-space: nowrap;
+    width: 0;
+  }
+  .ticks div span:last-child {
+    display: none;
+  }
+  .track .badge {
+    font-size: 0.72rem;
+    padding: 5px;
+  }
+  .track code {
+    font-size: 0.79rem;
+  }
+  .sheet-body,
+  .sheet-head,
+  .files section,
+  .kit {
+    padding: 16px;
+  }
+  .sheet-head h2 {
+    font-size: 1.2rem;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .option {
+    align-items: flex-start;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+  .scan button {
+    padding-inline: 10px;
+  }
+  .sheet-body .row {
+    flex-wrap: wrap;
+  }
+  .row .ghost {
+    width: 32px;
+  }
+  .sheet-body .line {
+    flex-wrap: wrap;
+  }
+  .line {
+    gap: 6px;
+  }
+}
+@media print {
+  body > *:not(#slip) {
+    display: none !important;
+  }
+  body:has(dialog[open]) {
+    overflow: visible;
+  }
+  dialog::backdrop {
+    display: none;
+  }
+  #slip {
+    display: block;
+    color: black;
+    background: white;
+    font-size: 12pt;
+    padding: 10mm;
+  }
+  #slip p {
+    margin: 5mm 0;
+    break-inside: avoid;
+  }
+}
+
+#pickup-window:empty {
+  display: none;
+}
+#pickup-window:not(:empty) {
+  display: grid;
+  gap: 8px;
+}
+
+.swap-notice:empty {
+  display: none;
+}
+</style></head>
+<body><div id="app"></div><dialog id="sheet"></dialog><div id="notice" role="status"></div><noscript>Enable JavaScript to run GearTern. 请启用 JavaScript。</noscript><script>"use strict";(()=>{var qe=["ready","service","missing","lost","retired"];function W(){return{itemCount:0,allocations:new Map,pieces:new Map,kits:[],loans:[],events:[]}}var ce=2e4,Bt=64,Y=4*1024*1024;function d(e,t="invalid"){if(!e)throw new Error(t)}function S(e,t){d(e!==null&&typeof e=="object"&&Object.getPrototypeOf(e)===Object.prototype);let n=t.split(" ");d(Object.keys(e).length===n.length&&n.every(i=>Object.hasOwn(e,i)))}function V(e,t=80,n=!1){d(typeof e=="string"&&e.length<=t&&(n||e.length>0)&&e===e.trim()&&!/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069\ud800-\udfff]/u.test(e))}function De(e){d(Number.isSafeInteger(e)&&e>0)}function J(e){d(typeof e=="string"&&/^[A-Z0-9][A-Z0-9._-]{0,31}$/.test(e),"code")}function K(e,t){d(Array.isArray(e)&&e.length<=Bt,"size"),e.forEach(t),d(new Set(e).size===e.length,"duplicate")}function He(e){d(Number.isSafeInteger(e)&&e>=9466848e5&&e<41024448e5,"clock")}function nt(e,t){return He(e.start),He(e.end),d(e.start<e.end&&e.end>t,"window"),{start:e.start,end:e.end}}function st(e){return V(e.title),V(e.alias,60,!0),V(e.note,400,!0),{title:e.title,alias:e.alias,note:e.note}}function U(e,t){J(t);let n=e.pieces.get(t);return d(n,"unknown"),n}function Re(e){return{code:e.code,name:e.name,group:e.group}}function E(e,t){return e.cancelled?"cancelled":e.out?e.items.every(n=>n.back)?"closed":t>=e.end?"late":e.items.some(n=>n.back)?"partial":"out":t>=e.end?"missed":"held"}function _(e,t,n,i){let a=new Set(e.allocations.get(t));i?a.add(n):a.delete(n),a.size?e.allocations.set(t,a):e.allocations.delete(t)}function B(e,t){return Array.from(e.allocations.get(t)??[],n=>e.loans[n-1])}function C(e,t,n,i,a,o){let r=[];for(let l of t){let m=U(e,l);m.status!=="ready"&&r.push({code:l,reason:m.status});for(let h of B(e,l)){if(!h.out&&h.end<=a)continue;let p=h.out&&a>=h.end?1/0:h.end;h.id!==o&&n<p&&h.start<i&&r.push({code:l,reason:h.out?a>=h.end?"late":"out":"held",id:h.id})}}return r}function X(e,t){return e.loans.filter(n=>E(n,t)==="held").map(n=>({loan:n,issues:C(e,n.items.map(i=>i.code),n.start,n.end,t,n.id)})).filter(n=>n.issues.length).sort((n,i)=>n.loan.start-i.loan.start)}function it(e,t,n){return e.group===t.group&&!n.items.some(i=>i.code===e.code)}function le(e,t,n,i){let a=t.items.find(o=>o.code===n);return!a||E(t,i)!=="held"?[]:[...e.pieces.values()].filter(o=>it(o,a,t)&&!C(e,[o.code],t.start,t.end,i,t.id).length)}function Ot(e,t,n){switch(d(t&&typeof t=="object"),t.type){case"piece":case"edit":{S(t,"type code name group"),J(t.code),V(t.name),V(t.group,40);let r=e.pieces.get(t.code);d(t.type==="edit"?r:!r,t.type==="edit"?"unknown":"duplicate"),e.pieces.set(t.code,{...Re(t),status:r?.status??"ready"});return}case"condition":{S(t,"type code status");let r=U(e,t.code);d(qe.includes(t.status)&&r.status!==t.status),d(!B(e,r.code).some(l=>l.out),"custody"),e.pieces.set(r.code,{...r,status:t.status});return}case"kit":{S(t,"type id name codes"),V(t.name),K(t.codes,l=>U(e,l)),d(t.codes.length,"size");let r=t.id===0?e.kits.length+1:t.id;De(r),d(t.id===0||e.kits[r-1]),d(!e.kits.some(l=>l.id!==r&&l.name.toLowerCase()===t.name.toLowerCase()),"duplicate"),e.kits[r-1]={name:t.name,id:r,codes:[...t.codes]};return}case"book":{S(t,"type title alias note start end kits codes");let r=nt(t,n);K(t.kits,De),K(t.codes,J);let l=t.kits.map(p=>{let g=e.kits[p-1];return d(g,"unknown"),g}),m=[...l.flatMap(p=>p.codes),...t.codes];K(m,J),d(m.length,"size"),d(!C(e,m,t.start,t.end,n).length,"collision"),d(e.itemCount+m.length<=5e4,"full");let h=m.map(p=>({...Re(U(e,p)),original:p}));e.loans.push({id:e.loans.length+1,...st(t),...r,kits:l,items:h}),e.itemCount+=m.length,m.forEach(p=>_(e,p,e.loans.length,!0));return}}De(t.id);let i=e.loans[t.id-1];d(i,"unknown");let a=i.items.map(r=>r.code),o=r=>{e.loans[t.id-1]={...i,...r}};if(t.type==="back"){S(t,"type id code status");let r=U(e,t.code);d(i.out&&i.items.some(l=>l.code===t.code&&!l.back),"custody"),d(["ready","service","missing","lost"].includes(t.status)),e.pieces.set(t.code,{...r,status:t.status}),_(e,t.code,i.id,!1),o({items:i.items.map(l=>l.code===t.code?{...l,back:{at:n,status:t.status}}:l)});return}switch(d(!i.cancelled&&!i.out,"locked"),t.type){case"details":S(t,"type id title alias note"),o(st(t));return;case"move":{S(t,"type id start end");let r=nt(t,n);d(!C(e,a,t.start,t.end,n,i.id).length,"collision"),o(r);return}case"cancel":S(t,"type id"),a.forEach(r=>_(e,r,i.id,!1)),o({cancelled:n});return;case"swap":{S(t,"type id from to");let r=i.items.find(m=>m.code===t.from),l=U(e,t.to);d(r&&n<i.end&&it(l,r,i),"incompatible"),d(!C(e,[l.code],i.start,i.end,n,i.id).length,"collision"),_(e,t.from,i.id,!1),_(e,t.to,i.id,!0),o({items:i.items.map(m=>m===r?{...Re(l),original:r.original}:m)});return}case"out":S(t,"type id codes"),d(i.start<=n&&n<i.end,"window"),K(t.codes,J),d(a.length===t.codes.length&&a.every(r=>t.codes.includes(r)),"incomplete"),d(!C(e,a,i.start,i.end,n,i.id).length,"collision"),o({out:n});return;default:throw new Error("invalid")}}function at(e,t,n){He(n),d(n>=(e.events.at(-1)?.at??0),"clock"),d(e.events.length<ce,"full"),Ot(e,t,n),e.events.push({at:n,command:t})}function de(e,t,n){let i={itemCount:e.itemCount,allocations:new Map(e.allocations),pieces:new Map(e.pieces),kits:e.kits.slice(),loans:e.loans.slice(),events:e.events.slice()};return at(i,structuredClone(t),n),i}function ot(e){d(Array.isArray(e)&&e.length<=ce);let t=W();for(let n of e)S(n,"at command"),at(t,n.command,n.at);return t}var ze=e=>new TextEncoder().encode(e);async function rt(e){let t={format:"geartern",version:1,events:e},n=await crypto.subtle.digest("SHA-256",ze(JSON.stringify(t))),i=Array.from(new Uint8Array(n),o=>o.toString(16).padStart(2,"0")).join("");return JSON.stringify({...t,sha256:i})}function ct(e,t){let n=e.loans.reduce((i,a)=>i+(a.cancelled?0:a.out?a.items.filter(o=>!o.back).length:1),0);d(e.events.length+n<=ce&&ze(t).length+128*n<=Y,"full")}async function pe(e){let t=await rt(e.events);return ct(e,t),t}async function Q(e,t=1/0){d(typeof e=="string"&&ze(e).length<=Y,"full");let n=JSON.parse(e);S(n,"format version events sha256"),d(n.format==="geartern"&&n.version===1&&Array.isArray(n.events)),d(await rt(n.events)===e),d((n.events.at(-1)?.at??0)<=t,"clock");let i=ot(n.events);return ct(i,e),i}function Pt(e){let t=String(e);return/^[\s\p{Cf}]*[=+@\-＝＋＠－]/u.test(t)&&(t="'"+t),'"'+t.replaceAll('"','""')+'"'}var ue=e=>e?new Date(e).toISOString():"";function lt(e,t){let n=[["booking","phase","start_utc","due_utc","code","item","original_code","out_utc","resolved_utc","resolution"]];for(let i of e.loans)for(let a of i.items)n.push([i.id,E(i,t),ue(i.start),ue(i.end),a.code,a.name,a.original,ue(i.out),ue(a.back?.at),a.back?.status??""]);return"\uFEFF"+n.map(i=>i.map(Pt).join(",")).join(`\r
+`)+`\r
+`}var dt={counter:"M3 5h18v5H3zM3 14h7v6H3zM14 14h7v6h-7z",bookings:"M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3",equipment:"M12 2 2.5 7v10l9.5 5 9.5-5V7zM3 7l9 5 9-5M12 12v10M7 5l9.5 5",kits:"M3 7h18v13H3zM8 7V4h8v3M3 12h18M8 11v3m8-3v3",records:"M6 3h9l4 4v14H5V3zM14 3v5h5M9 12h6m-6 4h5",reset:"M3 11a9 9 0 1 1 2 7M3 5v6h6",plus:"M12 4v16M4 12h16",close:"M5 5l14 14M5 19 19 5",clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2",arrow:"M4 12h16m-6-6 6 6-6 6",swap:"M3 7h17l-4-4m4 14H3l4 4",back:"M19 5v8a3 3 0 0 1-3 3H4m5-5-5 5 5 5",out:"M5 18V9a2 2 0 0 1 2-2h13m-5-5 5 5-5 5",check:"M4 12l5 5L20 6",warn:"M10 4a2.3 2.3 0 0 1 4 0l8 14q1 2-2 2H4q-3 0-2-2zM12 9v4m0 3v.1",guide:"M3 5q5-2 9 1 4-3 9-1v14q-4-2-9 1-4-3-9-1zM12 6v14",search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",mic:"M8 6a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8",cable:"M5 8v6a5 5 0 0 0 10 0v-4a3 3 0 0 1 6 0v3M3 4h4v4H3zM4 2v2M6 2v2M19 13h4v4h-4zM20 17v2m2-2v2",camera:"M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0",battery:"M7 5h10v16H7zM10 2h4M8 15h8",print:"M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z",down:"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",edit:"m4 15 12-12 5 5-12 12-6 1zM13 6l5 5",list:"M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1",scan:"M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m4-8v8m4-8v8m3-8v8m3-8v8"},D=e=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${dt[e]??dt.equipment}"/></svg>`,ut='<svg viewBox="0 0 46 38" aria-hidden="true" width="41" height="36"><path d="M1 19 22 13 39 1 30 16 45 12 35 20 24 22 9 36 15 23 5 26 10 21Z" fill="#dafa74"/><path d="M1 2 22 13 15 17Z" fill="#fff"/><path d="M24 22 35 20 29 24Z" fill="#fff"/></svg>',me=`<svg class="camera-art" viewBox="0 0 250 176" fill="none" aria-hidden="true">
+<g stroke="#89ad96" opacity=".62"><ellipse rx="119" ry="49" transform="translate(134 93) rotate(-28)" stroke-dasharray="4 5"/><path d="M40 56h8m-4-4v8m149-34h16m-8-8v16M78 148h10m-5-5v10"/></g>
+<g transform="translate(49 26) rotate(-11 83 57)" stroke="#cdf490" stroke-width="1.8" stroke-linejoin="round">
+<path d="M12 46 41 27l24-1 11-13h42l6 10h33l10 10v66l-22 15H17Z" fill="#53806b"/>
+<path d="M15 44h42l9-16h42l8 13h28v72H15Z" fill="#1e493e"/>
+<path d="M16 59h128m-61-31 15-15m10 15 10-15m-4 27 17-15m13 16 18-13M144 58l22-13M31 31h19v8H31z" />
+<rect x="10" y="45" width="31" height="70" rx="7" fill="#375f4b"/><rect x="16" y="50" width="17" height="7" rx="3" fill="#dbfc82"/>
+<path d="M18 68v36m6-36v36m6-36v36m6-36v36" opacity=".55"/>
+<circle cx="94" cy="81" r="38" fill="#628c68"/><circle cx="85" cy="85" r="38" fill="#12392f"/><circle cx="85" cy="85" r="33" stroke-dasharray="1 3" stroke-width="4"/><circle cx="85" cy="85" r="27" fill="#416f5b"/>
+<circle cx="85" cy="85" r="18" fill="#12392f"/><circle cx="80" cy="79" r="6" fill="#dcf887"/><path d="M92 94a12 12 0 0 0 5-11M79 36h19m22 14h14"/>
+</g>
+<path d="M44 95q1 12 12 12-11 1-12 13-1-12-12-13 11 0 12-12M221 109q1 8 8 8-7 1-8 9-1-8-8-9 7 0 8-8" fill="#e7fc9d"/></svg>`;var ee=6e4;function pt(e){let t=Math.floor(e/ee)*ee,n=W(),i=(r,l=-240)=>{n=de(n,r,t+l*ee)};for(let[r,l,m]of[["CAM-01","Mirrorless camera","Camera"],["MIC-01","Shotgun microphone","Shotgun"],["CBL-01","Coiled XLR cable","XLR"],["BAT-01","Battery pack","Power"],["MIC-02","Compact shotgun","Shotgun"],["CAM-02","Studio camera","Camera"],["TRI-01","Travel tripod","Support"],["LED-01","Pocket light","LED"],["REC-01","Stereo recorder","Recorder"],["LNS-01","Portrait lens","Glass"],["TRI-02","Studio tripod","Support"],["LED-02","Panel light","LED"]])i({type:"piece",name:l,group:m,code:r});let a=[["Field interview","CAM-01","MIC-01","CBL-01","BAT-01"],["Street portraits","CAM-02","TRI-01","LNS-01"],["Tabletop light","LED-01","TRI-02"]];for(let[r,...l]of a)i({type:"kit",id:0,name:r,codes:l});function o(r,l,m,h){i({type:"book",title:r,kits:[l],codes:[],alias:"",note:"",start:t+m*ee,end:t+h*ee})}return o("Harbor interviews",1,-180,25),o("Night market",1,45,225),o("Portrait walk",2,-15,100),o("Still life workshop",3,160,285),i({type:"out",id:1,codes:a[0].slice(1)},-167),i({type:"back",id:1,code:"CAM-01",status:"ready"},-12),i({type:"back",id:1,code:"MIC-01",status:"service"},-8),i({type:"back",id:1,code:"CBL-01",status:"missing"},-5),n}var y=!0,c={zh:!1,page:"counter",offset:0,desk:W(),revision:0,recovery:!1,stale:!1,busy:!1},v=()=>Date.now()+c.offset,s=(e,t)=>c.zh?t:e,ne=Intl.DateTimeFormat().resolvedOptions().timeZone,Z=e=>new Date(e).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),P=(e,t)=>new Date(e).getFullYear()!==new Date(t).getFullYear();function he(e,t=!1,n=!1){return new Date(e).toLocaleDateString(s("en-US","zh-CN"),{month:"short",day:"numeric",year:t||n||P(e,v())?"numeric":void 0,weekday:t?"short":void 0})}var z=(e,t=!1)=>he(e,!1,t)+" \xB7 "+Z(e);function R(e,t,n=!1){let i=n||P(e,t),a=new Date(e).toDateString()===new Date(t).toDateString();return z(e,i)+" \u2013 "+(a?Z(t):z(t,i))}function te(e){return new Date(e-new Date(e).getTimezoneOffset()*6e4).toISOString().slice(0,16)}function Ae(e){let t=new Date(e).getTime();d(Number.isFinite(t)&&te(t)===e,"clock");let n=(new Date(t+864e5).getTimezoneOffset()-new Date(t).getTimezoneOffset())*6e4;return d(n<=0||te(t+n)!==e,"clock"),t}var fe="";function mt(){let e=location.hash.slice(1);return location.hash&&history.replaceState(null,"",location.pathname),e}async function ft(e){return fe&&fe===e?!1:(await Nt(await se("read",{},e)),fe=e,!0)}async function se(e,t={},n=fe){throw Error("access")}async function Nt(e){c.desk=await Q(e.data),c.revision=e.revision,c.recovery=e.hasRecovery,c.stale=!1}async function ge(){c.offset=0,c.desk=pt(v())}async function ht(e){d(!c.stale,"stale");{let t=de(c.desk,e,v());await pe(t),c.desk=t}}async function gt(e){c.desk=await Q(e),c.offset=Math.max(0,(c.desk.events.at(-1)?.at??0)-Date.now())}async function kt(){await ge()}var k=document.querySelector("#sheet"),N=document.querySelector("#app"),f=e=>String(e).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");function u(e,t,n="",i="",a=""){return`<button type="button" class="${n}" data-act="${e}" ${a?'aria-label="'+f(a)+'"':""}>${i?D(i):""}${f(t)}</button>`}var q=e=>`<button class="solid" type="submit">${e}</button>`,H=e=>"#"+String(e.id).padStart(3,"0");function w(e){return{ready:s("Ready","\u53EF\u7528"),service:s("In repair","\u7EF4\u4FEE\u4E2D"),retired:s("Retired","\u5DF2\u9000\u5F79"),lost:s("Lost","\u786E\u8BA4\u4E22\u5931"),missing:s("Missing","\u5F85\u627E\u56DE"),held:s("Reserved","\u5DF2\u9884\u7EA6"),out:s("Checked out","\u5DF2\u501F\u51FA"),late:s("Overdue","\u5DF2\u903E\u671F"),partial:s("Partial return","\u90E8\u5206\u5F52\u8FD8"),closed:s("Closed","\u5DF2\u7ED3\u6E05"),missed:s("Missed pickup","\u672A\u53D6\u4EF6"),cancelled:s("Cancelled","\u5DF2\u53D6\u6D88"),risk:s("At risk","\u6709\u98CE\u9669")}[e]??e}var $=e=>`<span class="badge ${e}">${w(e)}</span>`,ie=e=>`<p class="muted blank">${f(e)}</p>`,ae=e=>D({MIC:"mic",CBL:"cable",BAT:"battery",CAM:"camera"}[e.split("-")[0]]??"equipment");function F(e){return e.map(t=>{let n=t.id?c.desk.loans[t.id-1]:null;return`<div class="warning"><b>${f(t.code)}</b> \xB7 ${w(t.reason)} ${n?f(H(n)+" "+n.title+" \xB7 "+R(n.start,n.end)):""}</div>`}).join("")}function je(e,t=!1){return`<label>${s("Condition","\u8BBE\u5907\u72B6\u6001")}<select name="status">${qe.filter(n=>!t||n!=="retired").map(n=>`<option value="${n}" ${n===e.status?"selected":""}>${w(n)}</option>`).join("")}</select></label>`}function ke(e=!1){let t=e?s("Scan asset code","\u626B\u63CF\u8D44\u4EA7\u7F16\u53F7"):s("Asset code","\u8D44\u4EA7\u7F16\u53F7"),n=e?`autofocus placeholder="${s("Type or scan, then Enter","\u8F93\u5165\u6216\u626B\u63CF\u540E\u6309\u56DE\u8F66")}"`:"";return`<label>${t}<input name="code" ${n} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>`}function I(e,t,n="",i=80,a=!0,o="text"){return`<label>${e}<input type="${o}" name="${t}" value="${f(n)}" maxlength="${i}" ${a?"required":""} autocomplete="off"></label>`}function O(e,t){let n=document.createElement("template");if(n.innerHTML=t,e.innerHTML===n.innerHTML)return;let i=document.activeElement,a=i instanceof HTMLButtonElement&&e.contains(i)?i:null,o=a?.closest("[data-zone]")?.dataset.zone;if(e.replaceChildren(n.content),!a)return;let r=Array.from(e.querySelectorAll("button")).filter(p=>p.dataset.act===a.dataset.act&&p.closest("[data-zone]")?.dataset.zone===o),l=r.find(p=>p.getAttribute("aria-label")===a.getAttribute("aria-label")),m=e.closest("dialog")??e;(l??r[0]??m.querySelector("button"))?.focus({preventScroll:!0})}function M(e,t,n=""){k.setAttribute("aria-label",e),k.innerHTML=`<div class="sheet-head"><div><h2>${f(e)}</h2>${n?`<small>${f(n)}</small>`:""}</div>${u("close","","ghost","close",s("Close","\u5173\u95ED"))}</div>
+ <div class="sheet-body"><div role="alert" id="fault"></div>${t}</div>`,k.open||k.showModal(),k.scrollTop=0,(k.querySelector("[autofocus]")??k.querySelector(".sheet-head button"))?.focus({preventScroll:!0})}function Ie(e){let t=document.getElementById("notice");t.textContent=e,window.clearTimeout(bt),bt=window.setTimeout(()=>{t.textContent=""},3600)}var bt=0;function oe(e){return{stale:s("The ledger changed in another tab. Reload before continuing.","\u53E6\u4E00\u6807\u7B7E\u9875\u5DF2\u66F4\u65B0\u8BB0\u5F55\uFF0C\u8BF7\u91CD\u65B0\u8F7D\u5165\u3002"),access:s("Open the current private link shown in your server terminal.","\u8BF7\u6253\u5F00\u670D\u52A1\u5668\u7EC8\u7AEF\u663E\u793A\u7684\u6700\u65B0\u79C1\u5BC6\u94FE\u63A5\u3002"),window:s("Check your pickup and due times. The due time must be in the future.","\u8BF7\u68C0\u67E5\u53D6\u8FD8\u65F6\u95F4\u3002\u5E94\u8FD8\u65F6\u95F4\u987B\u5728\u672A\u6765\u3002"),collision:s("A requested piece is unavailable. Check the dates and conflicts.","\u6240\u9009\u65F6\u6BB5\u6709\u8BBE\u5907\u51B2\u7A81\uFF0C\u8BF7\u68C0\u67E5\u65F6\u95F4\u548C\u8BBE\u5907\u3002"),duplicate:s("Duplicate code, kit name or overlapping selection.","\u7F16\u53F7\u3001\u5957\u4EF6\u540D\u79F0\u6216\u9009\u62E9\u7684\u8BBE\u5907\u91CD\u590D\u3002"),code:s("Use 1\u201332 ASCII characters without spaces. Start with a letter or digit, then use letters, digits, dots, underscores or hyphens.","\u7F16\u53F7\u4E3A 1\u201332 \u4F4D\u534A\u89D2\u82F1\u6587\u5B57\u6BCD\u6216\u6570\u5B57\uFF0C\u4E0D\u542B\u7A7A\u683C\u3002\u9996\u4F4D\u540E\u8FD8\u53EF\u7528\u70B9\u53F7\u3001\u4E0B\u5212\u7EBF\u6216\u77ED\u6A2A\u7EBF\u3002"),size:s("Select 1\u201364 distinct pieces.","\u8BF7\u9009\u62E9 1\u201364 \u4EF6\u4E0D\u540C\u7684\u8BBE\u5907\u3002"),clock:s("Check the clock. Use an unambiguous local time in 2000\u20132099, after the last change.","\u8BF7\u6838\u5BF9\u65F6\u949F\uFF0C\u65F6\u95F4\u5E94\u5728 2000\u20132099 \u5E74\u4E4B\u95F4\uFF0C\u665A\u4E8E\u4E0A\u6B21\u53D8\u66F4\uFF0C\u5E76\u907F\u5F00\u590F\u4EE4\u65F6\u6B67\u4E49\u3002"),scan:s("That piece is already scanned, resolved or outside this booking.","\u8BBE\u5907\u5DF2\u626B\u63CF\u3001\u5DF2\u5904\u7406\u6216\u4E0D\u5C5E\u4E8E\u672C\u9884\u7EA6\u3002"),invalid:s("Invalid data. Check the fields or use an unmodified GearTern v1 backup.","\u6570\u636E\u6709\u8BEF\u3002\u8BF7\u68C0\u67E5\u586B\u5199\u7684\u5B57\u6BB5\u6216\u4F7F\u7528\u672A\u7ECF\u4FEE\u6539\u7684 GearTern v1 \u5907\u4EFD\u3002"),oversizedBackup:s("This backup file exceeds the 4 MiB upload limit. The current ledger is unchanged.","\u5907\u4EFD\u6587\u4EF6\u8D85\u8FC7 4 MiB \u4E0A\u4F20\u4E0A\u9650\u3002\u5F53\u524D\u8BB0\u5F55\u672A\u66F4\u6539\u3002"),full:s("Ledger limit reached. Export a backup and review the limits before proceeding.","\u8BB0\u5F55\u5DF2\u8FBE\u4E0A\u9650\uFF0C\u8BF7\u5BFC\u51FA\u5907\u4EFD\u5E76\u67E5\u770B\u5BB9\u91CF\u8BF4\u660E\u3002")}[e instanceof Error?e.message:""]??s("Could not confirm the change. Reopen the private link and check the ledger before retrying.","\u65E0\u6CD5\u786E\u8BA4\u53D8\u66F4\u3002\u8BF7\u91CD\u65B0\u6253\u5F00\u79C1\u5BC6\u94FE\u63A5\uFF0C\u6838\u5B9E\u8BB0\u5F55\u540E\u518D\u8BD5\u3002")}function Be(e){let t=oe(e);k.open||M(s("Check the desk","\u8BF7\u68C0\u67E5\u5DE5\u4F5C\u53F0"),"");let n=document.getElementById("fault");n.innerHTML=f(t)+(c.stale?u("reload",s("Reload ledger","\u91CD\u65B0\u8F7D\u5165"),"solid"):""),n.scrollIntoView({block:"nearest"})}var x=new Set;function T(e){let t=c.desk.loans[e-1];return d(t),t}function Ft(e){let t=0,n=c.desk.events.map(({at:i,command:a})=>{let o="";if(a.type==="book")++t===e.id&&(o=s("Reserved","\u9884\u7EA6")+" \xB7 "+R(a.start,a.end)+" \xB7 "+e.items.map(r=>r.original).join(", "));else if("id"in a&&a.id===e.id)switch(a.type){case"swap":o=a.from+" \u2192 "+a.to;break;case"move":o=s("Rescheduled","\u6539\u671F")+" \xB7 "+R(a.start,a.end);break;case"details":o=s("Booking details edited","\u9884\u7EA6\u4FE1\u606F\u5DF2\u4FEE\u6539");break;case"cancel":o=w("cancelled");break;case"out":o=w("out")+" \xB7 "+a.codes.join(", ");break;case"back":o=a.code+" \xB7 "+(a.status==="ready"?s("Returned","\u5DF2\u5F52\u8FD8"):w(a.status));break}return o?`<li><small>${z(i)}</small>${f(o)}</li>`:""}).join("");return`<details><summary>${s("Booking history","\u9884\u7EA6\u5386\u53F2")}</summary><ol>${n}</ol></details>`}function be(e,t){let n=B(c.desk,e).filter(i=>i.id!==t&&!i.out&&i.end>v());return n.length?`<section class="impact"><b>${s("Reservations using this piece","\u4F7F\u7528\u6B64\u8BBE\u5907\u7684\u9884\u7EA6")}</b>${n.map(i=>`<small>${H(i)} \xB7 ${f(i.title)} \xB7 ${R(i.start,i.end)}</small>`).join("")}</section>`:""}function Gt(e){return`<form data-form="scan" class="scan">${ke(!0)}${q(e?s("Find","\u67E5\u627E"):s("Check","\u6838\u5BF9"))}</form>`}function vt(e,t){let n=E(e,t),i=e.id,a=n==="held"?C(c.desk,e.items.map(h=>h.code),e.start,e.end,t,i):[],o=n==="held"&&t>=e.start&&a.length===0,l=n==="held"&&t<e.start?`<div class="impact">${s("Pickup opens","\u53EF\u53D6\u4EF6\u65F6\u95F4")} \xB7 ${z(e.start,P(e.start,e.end))} ${y?u("jump:"+i,s("Jump to pickup","\u8DF3\u5230\u53D6\u4EF6\u65F6\u95F4"),"plain","clock"):""}</div>`:"",m=a.length?`<p>${s("Resolve these conflicts before pickup.","\u53D6\u4EF6\u524D\u8BF7\u5904\u7406\u4EE5\u4E0B\u51B2\u7A81\u3002")}</p>${F(a)}`:"";return{state:n,pickup:o,notice:l+m}}function Oe(e){let t=k.querySelector("[data-custody]");t&&O(t,$(T(Number(t.dataset.custody)).end<=e?"late":"out"));let n=k.querySelector('form[data-form^="swap:"]');n&&Ut(n,e);let i=k.querySelector("[data-loan]");if(!i)return;let a=T(Number(i.dataset.loan)),{state:o,pickup:r,notice:l}=vt(a,e),m=i.querySelector(".badge");m.classList.contains(o)||(m.outerHTML=$(o));let h=k.querySelector("#pickup-window"),p=k.querySelector(".scan"),g=r&&!p?u("loan:"+a.id,s("Start pickup","\u5F00\u59CB\u53D6\u4EF6"),"solid"):l;if(O(h,g),!a.out){let L=k.querySelector('[data-act^="out:"]');L&&(L.disabled=!r||x.size!==a.items.length);for(let b of k.querySelectorAll(".scan input, .scan button, [name=stage]"))b.disabled=!r;for(let b of k.querySelectorAll('[data-act^="swap:"]'))b.disabled=o!=="held"}}function ve(e){let t=T(e),{state:n,pickup:i,notice:a}=vt(t,v()),o=!!t.out&&n!=="closed",r=n==="held"||n==="missed",l=t.items.map(p=>{let g=p.code,L=u("swap:"+e+":"+g,i?"":s("Swap","\u66FF\u6362"),i?"ghost":"","swap",s("Swap ","\u66FF\u6362 ")+g),b=p.back?$(p.back.status):o?u("back:"+e+":"+g,s("Return","\u5F52\u8FD8"),"","",s("Return ","\u5F52\u8FD8 ")+g):i?L+`<label class="tick"><input type="checkbox" name="stage" aria-label="${s("Checked ","\u5DF2\u6838\u5BF9 ")+g}" value="${g}" ${x.has(g)?"checked":""}>${s("Checked","\u5DF2\u6838\u5BF9")}</label>`:n==="held"?L:"";return`<div class="row"><span class="tile">${ae(g)}</span><div class="grow"><b>${f(p.name)}</b><small><code>${p.original===g?g:p.original+" \u2192 "+g}</code>${p.back?" \xB7 "+z(p.back.at):""}</small></div>${b}</div>`}).join(""),m=r?u("details:"+e,s("Edit details","\u7F16\u8F91\u8D44\u6599"))+u("move:"+e,s("Reschedule","\u6539\u671F"))+u("cancel:"+e,s("Cancel booking","\u53D6\u6D88\u9884\u7EA6"),"danger"):"",h=o?t.items.filter(p=>!p.back).map(p=>be(p.code,e)).join(""):"";M(H(t)+" \xB7 "+t.title,`
+ <div class="line" data-loan="${e}">${$(n)} <span>${f(t.kits.map(p=>p.name).join(" + "))}</span></div>
+ ${t.alias||t.note?`<details><summary>${s("Private details","\u79C1\u5BC6\u8D44\u6599")}</summary><p>${f(t.alias)}</p><p>${f(t.note)}</p></details>`:""}
+ <div id="pickup-window" aria-live="polite">${a}</div>
+ ${i||o?Gt(o):""}
+ <div class="loan-items">${l}</div>
+ ${i?`<div class="actions"><button class="solid" type="button" data-act="out:${e}" ${x.size!==t.items.length?"disabled":""}>${s("Check out all","\u5168\u90E8\u501F\u51FA")}</button><small id="tally">${x.size} / ${t.items.length}</small></div>`:""}
+ ${h}${Ft(t)}<div class="actions">${u("print:"+e,s("Print slip","\u6253\u5370\u4EA4\u63A5\u5355"),"","print")}${m}</div>
+ `,R(t.start,t.end))}function yt(e,t){d(e.items.some(n=>n.code===t&&!n.back)&&!x.has(t),"scan"),e.out?Pe(e,t):(x.add(t),ve(e.id))}function Pe(e,t){let n=c.desk.pieces.get(t);M(s("Resolve piece","\u5904\u7406\u5F52\u8FD8")+" \xB7 "+t,`
+ <p>${s("Choose Ready only after inspection. In repair, Missing and Lost close this line and block other pickups.","\u67E5\u9A8C\u540E\u624D\u53EF\u9009\u62E9\u53EF\u7528\u3002\u7EF4\u4FEE\u4E2D\u3001\u5F85\u627E\u56DE\u3001\u786E\u8BA4\u4E22\u5931\u5C06\u7ED3\u6E05\u6B64\u4EF6\u5E76\u963B\u6B62\u5176\u4ED6\u9884\u7EA6\u53D6\u7528\u3002")}</p>
+ ${be(t,e.id)}
+ <form data-form="back:${e.id}:${t}">${je(n,!0)}<div class="actions">${q(s("Record return","\u786E\u8BA4\u5F52\u8FD8"))}${u("loan:"+e.id,s("Go back","\u8FD4\u56DE"))}</div></form>`,n.name)}function Ut(e,t){let n=T(Number(e.dataset.form.split(":")[1])),i=E(n,t)!=="held",a=[];for(let o of e.querySelectorAll("[name=to]")){let r=C(c.desk,[o.value],n.start,n.end,t,n.id);o.disabled=i||r.length>0,a.push(...r)}e.querySelector("button").disabled=!e.querySelector("input:checked:enabled"),O(e.querySelector(".swap-notice"),i?$("missed"):F(a))}function $t(e,t){let n=le(c.desk,e,t,v()),i=e.items.find(a=>a.code===t);M(s("Swap ","\u66FF\u6362 ")+t,`
+ <p>${s("Only this booking changes. Confirm the replacement fits the job. Each option matches the original group and is free for the entire reservation.","\u4EC5\u53D8\u66F4\u672C\u6B21\u9884\u7EA6\u3002\u8BF7\u786E\u8BA4\u66FF\u4EE3\u8BBE\u5907\u9002\u7528\u3002\u9009\u9879\u4E0E\u539F\u8BBE\u5907\u540C\u7EC4\uFF0C\u4E14\u5728\u6574\u4E2A\u9884\u7EA6\u65F6\u6BB5\u53EF\u7528\u3002")}</p>
+ <div class="impact">${H(e)} \xB7 ${f(e.title)}<small>${R(e.start,e.end)}</small></div>
+ ${n.length?`<form data-form="swap:${e.id}:${t}">${n.map((a,o)=>`<label class="option"><input type="radio" name="to" value="${a.code}" ${o===0?"checked":""}><b>${a.code}</b> ${f(a.name)}</label>`).join("")}<div class="swap-notice" aria-live="polite"></div>${q(s("Confirm swap","\u786E\u8BA4\u66FF\u6362"))}</form>`:`<p>${s("No matching spare. Check repairs, register another piece in this group, or revisit the dates.","\u65E0\u540C\u7EC4\u5907\u4EF6\u3002\u8BF7\u68C0\u67E5\u7EF4\u4FEE\u8FDB\u5EA6\u3001\u767B\u8BB0\u540C\u7EC4\u8BBE\u5907\u6216\u8C03\u6574\u65F6\u95F4\u3002")}</p>${u("inspect:"+t,s("View piece","\u67E5\u770B\u8BBE\u5907"))}`}`,i.name+" \xB7 "+i.group)}function wt(e){M(s("Change condition","\u8C03\u6574\u72B6\u6001")+" \xB7 "+e.code,`<p>${s("Set Ready only after recovery or repair and inspection. Any other state blocks this piece until manually cleared.","\u4EC5\u5728\u627E\u56DE\u3001\u4FEE\u590D\u5E76\u68C0\u67E5\u540E\u624D\u53EF\u6807\u8BB0\u4E3A\u53EF\u7528\u3002\u5176\u4ED6\u72B6\u6001\u4F1A\u6301\u7EED\u963B\u6B62\u501F\u51FA\uFF0C\u76F4\u5230\u4EBA\u5DE5\u89E3\u9664\u3002")}</p>
+ ${be(e.code)}<form data-form="condition:${e.code}">${je(e)}${q(s("Save condition","\u4FDD\u5B58\u72B6\u6001"))}</form>`,e.name)}function Mt(e){let t=B(c.desk,e.code).find(i=>i.out),n=c.desk.events.flatMap(({command:i,at:a})=>{if(!("code"in i)||i.code!==e.code)return[];let o="status"in i?w(i.status):i.name+" \xB7 "+i.group;return[`<li><small>${z(a)}</small>${f(o)}</li>`]});M(e.name,`${t?`<div data-custody="${t.id}">${$(t.end<=v()?"late":"out")}</div>`:$(e.status)}
+ ${be(e.code)}<div class="actions">${u("piece:"+e.code,s("Edit piece","\u7F16\u8F91\u8BBE\u5907"),"","edit")}
+ ${t?u("loan:"+t.id,s("Open loan","\u67E5\u770B\u501F\u51FA\u8BB0\u5F55")+" "+H(t),"solid"):u("condition:"+e.code,s("Change condition","\u8C03\u6574\u72B6\u6001"),"solid")}</div>
+ <h3>${s("Equipment history","\u8BBE\u5907\u5386\u53F2")}</h3><ol>${n.join("")}</ol>`,e.code+" \xB7 "+e.group)}function xt(e){let t=document.createElement("section");t.id="slip",t.innerHTML=`<h2>GearTern \xB7 ${H(e)}</h2><p>${s("Pickup / return","\u53D6\u8FD8\u4EA4\u63A5\u5355")} \xB7 ${w(E(e,v()))}</p>
+ <p>${R(e.start,e.end,!0)}</p>${e.items.map(n=>`<p>\u25A1 <b>${n.code}</b> \xB7 ${f(n.name)} ${n.back?" \xB7 "+w(n.back.status)+" \xB7 "+z(n.back.at,!0):""}</p>`).join("")}`,document.body.append(t);try{window.print()}finally{t.remove()}}function ye(e){return I(s("Booking title","\u9884\u7EA6\u6807\u9898"),"title",e?.title)+`<details ${e?.alias||e?.note?"open":""}><summary>${s("Private details (optional)","\u79C1\u5BC6\u8D44\u6599\uFF08\u53EF\u9009\uFF09")}</summary>
+ ${I(s("Borrower alias","\u501F\u7528\u4EE3\u53F7"),"alias",e?.alias,60,!1)}${I(s("Desk note","\u5DE5\u4F5C\u53F0\u5907\u6CE8"),"note",e?.note,400,!1)}
+ <small>${s("Use a short reference. All edits remain in full backups.","\u5EFA\u8BAE\u4F7F\u7528\u7B80\u77ED\u4EE3\u53F7\u3002\u5B8C\u6574\u5907\u4EFD\u5C06\u4FDD\u7559\u5168\u90E8\u7F16\u8F91\u5386\u53F2\u3002")}</small></details>`}var Lt=e=>s("Open ","\u6253\u5F00 ")+e.title,Vt=e=>u("loan:"+e.id,"","ghost","arrow",Lt(e));function Zt(){let e={counter:s("Counter","\u5DE5\u4F5C\u53F0"),bookings:s("Bookings","\u9884\u7EA6"),equipment:s("Equipment","\u8BBE\u5907"),kits:s("Kits","\u5957\u4EF6"),records:s("Records","\u8BB0\u5F55")};return`<header><div class="wrap mast">
+ <div class="brand">${ut}GearTern</div>
+ <nav aria-label="${s("Workspace","\u5DE5\u4F5C\u533A")}">${Object.entries(e).map(([t,n])=>`<button data-act="page:${t}" ${c.page===t?'aria-current="page"':""}>${D(t)}${n}</button>`).join("")}</nav>
+ <div class="tools">${u("guide",s("Guide","\u64CD\u4F5C\u6307\u5357"),"plain","guide")}${u("language",s("\u4E2D\u6587","English"),"lang")}</div>
+ </div></header>
+ <div class="strip"><div class="wrap line">
+ <span class="dot"></span>${y?`<b>${s("Interactive demo","\u4E92\u52A8\u6F14\u793A")}</b><span>${s("Sample data \xB7 Changes stay in this tab","\u793A\u4F8B\u6570\u636E \xB7 \u53D8\u66F4\u4EC5\u5728\u5F53\u524D\u6807\u7B7E\u9875\u6709\u6548")}</span>${u("reset",s("Reset demo","\u91CD\u7F6E\u6F14\u793A"),"plain","reset")}`:`<b>${s("Local workstation","\u672C\u5730\u5DE5\u4F5C\u7AD9")}</b><span>${s("Saved on this computer","\u4FDD\u5B58\u5728\u672C\u673A")} \xB7 v${c.revision}</span>${u("reload",s("Refresh","\u5237\u65B0"),"plain","reset")}`}
+ </div></div><div id="sync" role="alert"></div>`}function re(e,t,n=""){return`<div class="heading"><div><h1>${e}</h1><div class="sub">${t}</div></div><div class="actions">${n}</div></div>`}var St=()=>u("book",s("New booking","\u65B0\u5EFA\u9884\u7EA6"),"solid","plus"),Ct=()=>u("piece",s("Add piece","\u6DFB\u52A0\u8BBE\u5907"),"solid","plus");function Kt(){return`<section class="card welcome"><div>${me}</div><h2>${s("Start with one piece","\u4ECE\u4E00\u4EF6\u8BBE\u5907\u5F00\u59CB")}</h2><p>${s("Give each piece a unique code, then combine pieces into reusable kits.","\u7ED9\u6BCF\u4EF6\u8BBE\u5907\u5206\u914D\u552F\u4E00\u7F16\u53F7\uFF0C\u518D\u5C06\u5B83\u4EEC\u7EC4\u5408\u6210\u53EF\u91CD\u590D\u4F7F\u7528\u7684\u5957\u4EF6\u3002")}</p>
+ <div class="actions">${Ct()}${y?"":u("example",s("Load example","\u8F7D\u5165\u793A\u4F8B"))}</div></section>`}function _t(e){let t=c.desk,n=X(t,e);return n.length?n.map(({loan:i,issues:a},o)=>{let r=a.map(({code:l,reason:m,id:h})=>{let p=i.items.find(L=>L.code===l),g=le(t,i,l,e);return`<div class="shortage"><span class="tile">${ae(l)}</span>
+  <div class="grow"><b>${f(p.name)}</b><small><code>${l}</code> \xB7 <span class="rust">${w(m)}${h?" #"+h:""}</span></small>
+  <span class="suggest">${g.length?D("swap")+s("Available","\u53EF\u66FF\u6362")+" \xB7 "+g[0].code+(g.length>1?" +"+(g.length-1):""):s("No matching spare","\u6682\u65E0\u540C\u7EC4\u5907\u4EF6")}</span></div>
+  ${g.length?u("swap:"+i.id+":"+l,s("Swap","\u66FF\u6362"),"soft","swap",s("Swap ","\u66FF\u6362 ")+l):u(h?"loan:"+h:"condition:"+l,s("Review","\u67E5\u770B"),"","",s("Review ","\u67E5\u770B ")+l)}</div>`}).join("");return`<section class="card risk" data-zone="risk-${i.id}"><div class="hero">${o===0?me:""}<div class="flag">${D("warn")}${s("Pickup at risk","\u53D6\u4EF6\u6709\u98CE\u9669")}</div>
+ <h2>${f(i.title)}</h2><p>${H(i)} \xB7 ${f(i.kits.map(l=>l.name).join(" + ")||s("Loose pieces","\u5355\u4EF6\u7EC4\u5408"))}</p>
+ <div class="hero-time">${D("clock")}${z(i.start,P(i.start,i.end))}</div></div>
+ <div class="parts">${r}</div><div class="card-bottom"><b>${a.length} ${s(a.length===1?"blocker":"blockers","\u9879\u5F85\u89E3\u51B3")}</b>${u("loan:"+i.id,s("View booking","\u67E5\u770B\u9884\u7EA6"),"plain","arrow")}</div></section>`}).join(""):`<section class="card clear"><div class="hero">${me}<div class="flag clearflag">${D("check")}${s("All clear","\u72B6\u6001\u6B63\u5E38")}</div><h2>${s("No pickups at risk","\u6CA1\u6709\u53D6\u4EF6\u98CE\u9669")}</h2></div>
+ <p>${s("No known shortages for upcoming reservations. Confirm each piece at handoff.","\u540E\u7EED\u9884\u7EA6\u6682\u65E0\u5DF2\u77E5\u77ED\u7F3A\u3002\u4EA4\u63A5\u65F6\u8BF7\u9010\u4EF6\u6838\u5BF9\u3002")}</p></section>`}function Jt(e){let n=c.desk.loans.filter(a=>!a.cancelled&&E(a,e)!=="closed").sort((a,o)=>{let r=l=>l.out?0:e>=l.end?1:2;return r(a)-r(o)||(a.out?a.end:a.start)-(o.out?o.end:o.start)}),i=n.slice(0,5).map(a=>{let o=E(a,e),r=a.out?a.end:a.start,l=a.items.filter(g=>g.back).length,m=Math.ceil((r-e)/6e4),h=a.out?s(`${l} of ${a.items.length} resolved`,`\u5DF2\u5904\u7406 ${l} / ${a.items.length} \u4EF6`):s(a.items.length+" pieces",a.items.length+" \u4EF6\u8BBE\u5907"),p=m>0&&m<=60?s("in "+m+" min",m+" \u5206\u949F\u540E"):he(r,!1,P(a.start,a.end));return`<div class="queue-row">
+  <div class="when"><b>${Z(r)}</b><small>${p}</small></div>
+  <span class="direction ${a.out?"return":""}">${D(a.out?"back":"out")}</span>
+  <div class="grow"><small class="kicker">${a.out?s("Return","\u5F52\u8FD8"):s("Pickup","\u53D6\u4EF6")} \xB7 ${H(a)}</small>
+  <b>${f(a.title)}</b><small>${h}</small></div>
+  <div class="queue-controls">${o==="late"||o==="missed"?$(o):""}${a.out?u("loan:"+a.id,s("Return pieces","\u5F52\u8FD8\u8BBE\u5907"),"soft"):a.start<=e&&e<a.end?u("loan:"+a.id,s("Pick up","\u53D6\u4EF6"),"soft"):u("loan:"+a.id,"","ghost","arrow",Lt(a))}</div></div>`}).join("");return`<section class="card queue" data-zone="queue"><div class="card-head"><h2>${s("Desk queue","\u4EA4\u63A5\u961F\u5217")} <span class="count">${n.length}</span></h2>${u("page:bookings",s("All bookings","\u5168\u90E8\u9884\u7EA6"),"plain","arrow")}</div>
+ ${i||ie(s("Nothing waiting at the counter.","\u6682\u65E0\u4EA4\u63A5\u4EFB\u52A1\u3002"))}</section>`}function Wt(e){let t=c.desk,n=36e5,i=[...new Set([...X(t,e).flatMap(r=>r.loan.items.map(l=>l.code)),...t.allocations.keys(),...t.pieces.keys()])].slice(0,6),a=Array.from({length:7},(r,l)=>Z(e+l*n)),o=i.map(r=>{let l=t.pieces.get(r),m=B(t,r).filter(b=>b.out||b.end>e),h=m.map(b=>{let Te=b.out&&b.end<=e?1/0:b.end,et=Math.max(0,(b.start-e)/n*100),tt=Math.min(700,(Te-e)/n*100)-et;return tt<=0?"":`<rect x="${et}" width="${tt}" height="16" y="4" rx="3" class="${b.out?"taken":"reserve"}"/>`}).join(""),p=m.map(b=>H(b)+" "+R(b.start,b.end)).join(", "),g=m.find(b=>b.out),L=g?g.end<=e?"late":"out":l.status;return`<button class="track" data-act="inspect:${r}" aria-label="${f(r+" "+w(L)+" "+p)}"><code>${r}</code>
+  <svg aria-hidden="true" viewBox="0 0 700 24" preserveAspectRatio="none">${h}</svg><span>${$(L)}</span></button>`}).join("");return`<section class="card timeline"><div class="card-head"><h2>${s("Piece availability","\u8BBE\u5907\u53EF\u7528\u6027")}</h2><div class="legend"><span>${w("out")}</span><span>${w("held")}</span></div>${u("availability",s("Check dates","\u67E5\u8BE2\u65F6\u6BB5"),"","bookings")}</div>
+ <div class="ticks"><span>${s("Next 7h","\u672A\u6765 7 \u5C0F\u65F6")}</span><div>${a.map(r=>"<span>"+r+"</span>").join("")}</div><span>${s("Now","\u5F53\u524D")}</span></div>${o}</section>`}function Ne(e){return re(s("Loan counter","\u501F\u8FD8\u5DE5\u4F5C\u53F0"),`${he(e,!0)} <span>\xB7</span> ${Z(e)} ${ne}${c.offset>0?" \xB7 "+s("Demo clock","\u6F14\u793A\u65F6\u949F"):""}`,c.desk.pieces.size?St():"")+(c.desk.pieces.size?`<div class="grid"><div class="stack">${_t(e)}</div>${Jt(e)}</div>${Wt(e)}`:Kt())}function Et(){return`<div class="search">${D("search")}<input type="search" autocomplete="off" aria-label="${s("Filter","\u7B5B\u9009")}" placeholder="${s("Filter by name or code","\u6309\u540D\u79F0\u6216\u7F16\u53F7\u7B5B\u9009")}"></div>`}function Yt(e){let t=new Set(X(c.desk,e).map(i=>i.loan.id)),n=[...c.desk.loans].sort((i,a)=>i.start-a.start).map(i=>{let a=E(i,e);return`<div class="row" data-loan="${i.id}" data-filter="${f(i.items.map(o=>o.code).join(" "))}"><code>${H(i)}</code>
+  <div class="grow"><b>${f(i.title)}</b><small>${R(i.start,i.end)}</small><small>${f(i.kits.map(o=>o.name).join(" + "))} \xB7 ${i.items.length} ${s("pieces","\u4EF6")}</small></div>
+  ${t.has(i.id)?$("risk"):$(a)}${Vt(i)}</div>`}).join("");return re(s("Bookings","\u9884\u7EA6"),ne+" \xB7 "+s("Open a booking for pickup, returns or history.","\u6253\u5F00\u9884\u7EA6\u529E\u7406\u53D6\u8FD8\u6216\u67E5\u770B\u5386\u53F2\u3002"),u("availability",s("Check dates","\u67E5\u8BE2\u65F6\u6BB5"),"","bookings")+St())+Et()+`<section class="card">${n||ie(s("No bookings yet.","\u6682\u65E0\u9884\u7EA6\u3002"))}</section>`}function Tt(e,t){let n=B(c.desk,e).find(i=>i.out);return n?n.end<=t?"late":"out":c.desk.pieces.get(e).status}function Xt(e){let t=[...c.desk.pieces.values()].map(n=>{let i=Tt(n.code,e);return`<div class="row" data-piece="${n.code}" data-filter=""><span class="tile">${ae(n.code)}</span>
+  <div class="grow"><b>${f(n.name)}</b><small><code>${n.code}</code> \xB7 ${f(n.group)}</small></div>
+  ${$(i)}${u("inspect:"+n.code,"","ghost","arrow",s("Open ","\u6253\u5F00 ")+n.code)}</div>`}).join("");return re(s("Equipment","\u8BBE\u5907"),c.desk.pieces.size+s(" tracked pieces \xB7 Open a piece to edit or change its condition."," \u4EF6\u8BBE\u5907 \xB7 \u6253\u5F00\u8BBE\u5907\u53EF\u7F16\u8F91\u8D44\u6599\u6216\u8C03\u6574\u72B6\u6001\u3002"),Ct())+Et()+`<section class="card">${t||ie(s("No pieces yet.","\u6682\u65E0\u8BBE\u5907\u3002"))}</section>`}function Qt(){return re(s("Reusable kits","\u53EF\u590D\u7528\u5957\u4EF6"),s("Edits apply to new bookings only.","\u7F16\u8F91\u4EC5\u5F71\u54CD\u4EE5\u540E\u7684\u65B0\u9884\u7EA6\u3002"),u("kit",s("New kit","\u65B0\u5EFA\u5957\u4EF6"),"solid","plus"))+`<div class="kit-grid">${c.desk.kits.map(e=>`<section class="card kit"><span class="tile">${D("kits")}</span><h2>${f(e.name)}</h2>
+ ${e.codes.map(t=>`<p><code>${t}</code> \xB7 ${f(c.desk.pieces.get(t).name)}</p>`).join("")}<div class="actions">${u("kit:"+e.id,s("Edit kit","\u7F16\u8F91\u5957\u4EF6"),"","edit")}${u("book:"+e.id,s("Book kit","\u9884\u7EA6\u5957\u4EF6"),"soft","plus")}</div></section>`).join("")||ie(s("Add equipment first, then build a kit here.","\u5148\u6DFB\u52A0\u8BBE\u5907\uFF0C\u7136\u540E\u5728\u6B64\u521B\u5EFA\u5957\u4EF6\u3002"))}</div>`}function en(){let e=c.desk;return re(s("Records","\u8BB0\u5F55"),s("Keep private copies in a protected location.","\u8BF7\u5728\u5B89\u5168\u4F4D\u7F6E\u4FDD\u5B58\u79C1\u5BC6\u526F\u672C\u3002"))+`<div class="grid files"><section class="card"><h2>${s("Full backup","\u5B8C\u6574\u5907\u4EFD")}</h2>
+ <p>${s("Includes all private aliases, notes and change history in unencrypted JSON. Only restore trusted, unmodified files.","\u672A\u52A0\u5BC6 JSON \u5305\u542B\u79C1\u5BC6\u4EE3\u53F7\u3001\u5907\u6CE8\u548C\u6240\u6709\u53D8\u66F4\u5386\u53F2\u3002\u4EC5\u6062\u590D\u53EF\u4FE1\u4E14\u672A\u7ECF\u4FEE\u6539\u7684\u6587\u4EF6\u3002")}</p>
+ <div class="actions">${u("backup",s("Download backup","\u4E0B\u8F7D\u5907\u4EFD"),"solid","down")}${c.recovery?u("recovery",s("Download previous ledger","\u4E0B\u8F7D\u6062\u590D\u524D\u7684\u8BB0\u5F55")):""}</div>
+ <hr><h2>${s("Restore a backup","\u4ECE\u5907\u4EFD\u6062\u590D")}</h2><p>${s("Review a v1 file before replacing this ledger. Limit 4 MiB.","\u5728\u66FF\u6362\u5F53\u524D\u8BB0\u5F55\u524D\u68C0\u67E5 v1 \u6587\u4EF6\u3002\u4E0A\u9650\u4E3A 4 MiB\u3002")}</p>
+ <label>${s("Choose backup","\u9009\u62E9\u5907\u4EFD")}<input type="file" accept=".json,application/json"></label></section>
+ <section class="card"><h2>${s("Movement report","\u501F\u8FD8\u660E\u7EC6")}</h2><p>${s("One row per booked piece with UTC times and outcomes. Excludes booking titles, aliases and notes. Check equipment names before sharing.","\u6BCF\u4EF6\u9884\u7EA6\u8BBE\u5907\u4E00\u884C\uFF0C\u542B UTC \u65F6\u95F4\u53CA\u7ED3\u679C\u3002\u4E0D\u542B\u9884\u7EA6\u6807\u9898\u3001\u4EE3\u53F7\u548C\u5907\u6CE8\u3002\u5206\u4EAB\u524D\u8BF7\u68C0\u67E5\u8BBE\u5907\u540D\u79F0\u3002")}</p>${u("csv",s("Export CSV","\u5BFC\u51FA CSV"),"","down")}
+ <hr><h2>${s("Ledger usage","\u8BB0\u5F55\u7528\u91CF")}</h2><p>${e.events.length.toLocaleString()} / 20,000 ${s("changes","\u6B21\u53D8\u66F4")} \xB7 ${e.itemCount.toLocaleString()} / 50,000 ${s("booked pieces","\u4EF6\u6B21\u9884\u7EA6")}</p>
+ <p>${s("Open a booking for its full timeline and printable slip.","\u6253\u5F00\u9884\u7EA6\uFF0C\u53EF\u67E5\u770B\u5B8C\u6574\u65F6\u95F4\u7EBF\u5E76\u6253\u5370\u4EA4\u63A5\u5355\u3002")}</p></section></div>`}function Fe(e){let t=e.toLowerCase().trim();for(let n of N.querySelectorAll("[data-filter]"))n.hidden=!(n.textContent+" "+n.dataset.filter).toLowerCase().includes(t)}function Ge(e){let t=N.querySelector("main");if(c.page==="counter")O(t,Ne(e));else if(c.page==="bookings"||c.page==="equipment"){let n=new Set(X(c.desk,e).map(i=>i.loan.id));for(let i of t.querySelectorAll("[data-filter]")){let a=Number(i.dataset.loan),o=i.dataset.piece,r=o?Tt(o,e):n.has(a)?"risk":E(c.desk.loans[a-1],e),l=i.querySelector(".badge");l.classList.contains(r)||(l.outerHTML=$(r))}Fe(t.querySelector("input[type=search]").value)}}function Ue(){let e=v();N.innerHTML=Zt()+'<main class="wrap">'+({counter:Ne,bookings:Yt,equipment:Xt,kits:Qt,records:en}[c.page]??Ne)(e)+'</main><footer class="wrap">GearTern 0.1.0 \xB7 '+s("Local equipment desk","\u672C\u5730\u8BBE\u5907\u501F\u8FD8\u53F0")+"</footer>",document.documentElement.lang=s("en","zh-CN"),document.title="GearTern \xB7 "+s("Equipment desk","\u8BBE\u5907\u501F\u8FD8\u53F0")}function Dt(e,t){return[...c.desk.pieces.values()].map(n=>{let i=C(c.desk,[n.code],e,t,v());return`<div class="row"><div class="grow"><b>${f(n.name)}</b><small>${n.code}</small>${F(i)}</div>${i.length?"":$("ready")}</div>`}).join("")}var A=(e,t)=>String(e.get(t)??"").trim();function Ve(e){let t=e.get("code");return d(typeof t=="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,31}$/.test(t),"code"),t.toUpperCase()}var Ze=e=>({title:A(e,"title"),note:A(e,"note"),alias:A(e,"alias")}),$e=e=>({codes:e.getAll("codes").map(String),kits:e.getAll("kits").map(Number)});function we(e){let t=Ae(A(e,"start")),n=Ae(A(e,"end"));return d(t<n&&n>v(),"window"),{start:t,end:n}}function Ke(e){return`<div class="two">${I(s("Pickup","\u53D6\u4EF6\u65F6\u95F4"),"start",te(e?.start??v()),16,!0,"datetime-local")}${I(s("Due","\u5E94\u8FD8\u65F6\u95F4"),"end",te(e?.end??v()+72e5),16,!0,"datetime-local")}</div><small>${ne} \xB7 ${s("End time is exclusive.","\u4E0D\u542B\u7ED3\u675F\u65F6\u523B\u3002")}</small>`}function Rt(e=[]){return`<fieldset><legend>${s("Individual pieces","\u5355\u4EF6\u8BBE\u5907")}</legend><div class="picks">${[...c.desk.pieces.values()].map(t=>`<label class="option"><input type="checkbox" name="codes" value="${t.code}" ${e.includes(t.code)?"checked":""}><code>${t.code}</code>${f(t.name)}</label>`).join("")}</div></fieldset>`}function tn(e){return c.desk.kits.length?`<fieldset><legend>${s("Kits","\u5957\u4EF6")}</legend>${c.desk.kits.map(t=>`<label class="option"><input type="checkbox" name="kits" value="${t.id}" ${e===t.id?"checked":""}><span>${f(t.name)}<small>${t.codes.join(" \xB7 ")}</small></span></label>`).join("")}</fieldset>`:""}function Me(e){let t=e.querySelector("#preview");if(!t)return;let n=new FormData(e);try{let{start:i,end:a}=we(n),[o,r]=e.dataset.form.split(":");if(o==="availability"){t.innerHTML=Dt(i,a);return}let{codes:l,kits:m}=$e(n),h=o==="move"?c.desk.loans[Number(r)-1]:void 0,p=h?h.items.map(b=>b.code):[...m.flatMap(b=>c.desk.kits[b-1].codes),...l],g=p.filter((b,Te)=>p.indexOf(b)!==Te),L=C(c.desk,[...new Set(p)],i,a,v(),h?.id);t.innerHTML=g.length?`<div class="warning">${s("Selected twice","\u91CD\u590D\u9009\u62E9")} \xB7 ${g.join(", ")}</div>`:L.length?F(L):`<div class="impact">${p.length?p.length+s(" pieces available"," \u4EF6\u8BBE\u5907\u53EF\u7528"):s("Select at least one piece or kit.","\u8BF7\u81F3\u5C11\u9009\u62E9\u4E00\u4EF6\u8BBE\u5907\u6216\u4E00\u4E2A\u5957\u4EF6\u3002")}</div>`}catch{t.innerHTML=`<div class="warning">${s("Check dates and local times.","\u8BF7\u68C0\u67E5\u65E5\u671F\u548C\u672C\u5730\u65F6\u95F4\u3002")}</div>`}}function _e(e,t,n="",i=""){M(e,`<form data-form="${t}">${n}<div id="preview" aria-live="polite"></div>${i?q(i):""}</form>`),Me(document.querySelector("#sheet form"))}function Ht(e){if(!c.desk.pieces.size){xe();return}_e(s("New booking","\u65B0\u5EFA\u9884\u7EA6"),"book",ye()+Ke()+tn(e)+Rt(),s("Reserve all","\u786E\u8BA4\u9884\u7EA6"))}function qt(e){_e(s("Reschedule","\u6539\u671F"),"move:"+e.id,Ke(e),s("Save dates","\u4FDD\u5B58\u65F6\u95F4"))}function zt(){_e(s("Check availability","\u67E5\u8BE2\u53EF\u7528\u6027"),"availability",Ke())}function xe(e){let t=[...new Set([...c.desk.pieces.values()].map(n=>n.group))];M(e?s("Edit piece","\u7F16\u8F91\u8BBE\u5907"):s("Add piece","\u6DFB\u52A0\u8BBE\u5907"),`<form data-form="piece:${e?.code??""}">
+ ${e?`<code>${e.code}</code>`:ke()+"<small>"+s("Permanent \xB7 A\u2013Z, 0\u20139, dot, underscore or hyphen.","\u6C38\u4E45\u7F16\u53F7 \xB7 \u5B57\u6BCD\u3001\u6570\u5B57\u3001\u70B9\u3001\u4E0B\u5212\u7EBF\u6216\u77ED\u6A2A\u7EBF\u3002")+"</small>"}
+ ${I(s("Name","\u540D\u79F0"),"name",e?.name)}
+ <label>${s("Replacement group","\u66FF\u6362\u7EC4")}<input name="group" list="groups" maxlength="40" required value="${f(e?.group??"")}"></label>
+ <datalist id="groups">${t.map(n=>`<option value="${f(n)}"></option>`).join("")}</datalist>
+ <small>${s("Use exactly the same group for interchangeable pieces. Existing reservations keep their original names and groups.","\u53EF\u4E92\u6362\u8BBE\u5907\u987B\u4F7F\u7528\u5B8C\u5168\u76F8\u540C\u7684\u7EC4\u540D\u3002\u5DF2\u6709\u9884\u7EA6\u4F1A\u4FDD\u7559\u539F\u540D\u79F0\u548C\u7EC4\u540D\u3002")}</small>
+ ${q(s("Save piece","\u4FDD\u5B58\u8BBE\u5907"))}</form>`)}function At(e){if(!c.desk.pieces.size){xe();return}M(e?s("Edit kit","\u7F16\u8F91\u5957\u4EF6"):s("New kit","\u65B0\u5EFA\u5957\u4EF6"),`<form data-form="kit:${e?.id??0}">${I(s("Kit name","\u5957\u4EF6\u540D\u79F0"),"name",e?.name)}${Rt(e?.codes)}${q(s("Save kit","\u4FDD\u5B58\u5957\u4EF6"))}</form>`)}function jt(){M(s("Counter guide","\u64CD\u4F5C\u6307\u5357"),`
+ ${y?`<p>${s("Practice with synthetic data only. Reloading closes this temporary desk.","\u8BF7\u4EC5\u4F7F\u7528\u865A\u6784\u6570\u636E\u3002\u5237\u65B0\u9875\u9762\u4F1A\u6E05\u7A7A\u672C\u6B21\u6F14\u793A\u53D8\u66F4\u3002")}</p>`:""}
+ <h3>${s("Photography club walkthrough","\u6444\u5F71\u793E\u4EA4\u63A5\u6F14\u7EC3")}</h3>
+ <ol><li>${s("Open Return pieces for Harbor interviews. Type BAT-01 and press Enter. Inspect it, then record a Ready return.","\u5728 Harbor interviews \u4E2D\u9009\u62E9\u5F52\u8FD8\u8BBE\u5907\uFF0C\u8F93\u5165 BAT-01 \u5E76\u6309\u56DE\u8F66\u3002\u67E5\u9A8C\u540E\u9009\u62E9\u53EF\u7528\u5E76\u786E\u8BA4\u5F52\u8FD8\u3002")}</li>
+ <li>${s("Swap the damaged MIC-01 for MIC-02 on Night market. This changes just that reservation.","\u5728 Night market \u4E2D\u7528 MIC-02 \u66FF\u6362\u53D7\u635F\u7684 MIC-01\u3002\u53EA\u6709\u6B64\u9884\u7EA6\u4F1A\u6539\u53D8\u3002")}</li>
+ <li>${s("There is no spare cable. In this example the crew finds CBL-01 in a side pocket. Review it and set Ready after inspection.","\u6CA1\u6709\u5907\u7528\u7EBF\u7F06\u3002\u5047\u8BBE\u7EC4\u5458\u5728\u4FA7\u888B\u627E\u5230\u4E86 CBL-01\uFF0C\u67E5\u770B\u8BBE\u5907\u5E76\u67E5\u9A8C\uFF0C\u786E\u8BA4\u65E0\u8BEF\u540E\u8BBE\u4E3A\u53EF\u7528\u3002")}</li>
+ <li>${y?s("Open Night market, jump to pickup, scan or tick every piece, then check out all. Reset to try again.","\u6253\u5F00 Night market\uFF0C\u8DF3\u5230\u53D6\u4EF6\u65F6\u95F4\uFF0C\u626B\u63CF\u6216\u52FE\u9009\u6BCF\u4E00\u4EF6\u8BBE\u5907\u5E76\u5168\u90E8\u501F\u51FA\u3002\u53EF\u91CD\u7F6E\u540E\u91CD\u8BD5\u3002"):s("At pickup time open the booking. Scan or tick each piece, then check out all.","\u53D6\u4EF6\u65F6\u6253\u5F00\u9884\u7EA6\u3002\u626B\u63CF\u6216\u52FE\u9009\u6BCF\u4E00\u4EF6\u8BBE\u5907\u540E\u5168\u90E8\u501F\u51FA\u3002")}</li></ol>
+ <h3>${s("Desk rules","\u5DE5\u4F5C\u53F0\u89C4\u5219")}</h3>
+ <p>${s("Use a keyboard scanner that sends Enter. Overdue pieces block later loans until resolved. Missed reservations remain in history. Equipment changes never rewrite earlier records.","\u4F7F\u7528\u81EA\u52A8\u53D1\u9001\u56DE\u8F66\u7684\u952E\u76D8\u626B\u63CF\u67AA\u3002\u903E\u671F\u8BBE\u5907\u4F1A\u963B\u6B62\u540E\u7EED\u501F\u51FA\uFF0C\u76F4\u81F3\u5904\u7406\u5B8C\u6BD5\u3002\u672A\u53D6\u4EF6\u9884\u7EA6\u4FDD\u7559\u5728\u5386\u53F2\u4E2D\u3002\u8BBE\u5907\u53D8\u66F4\u4E0D\u4F1A\u6539\u5199\u65E7\u8BB0\u5F55\u3002")}</p>
+ ${u("close",s("Got it","\u77E5\u9053\u4E86"),"solid")}`)}var Ye="",Ce=0;function Je(e,t){let n=document.createElement("a"),i=URL.createObjectURL(new Blob([e],{type:t.endsWith("csv")?"text/csv;charset=utf-8":"application/json"}));n.href=i,n.download="geartern-"+new Date().toISOString().replace(/[:.]/g,"-")+"-"+t,n.click(),setTimeout(()=>URL.revokeObjectURL(i),15e3)}function Ee(){k.close(),Se&&(Ge(v()),Se=!1),k.innerHTML="",Ye="",x.clear()}function G(e){Se=!1,Ee(),Ue(),e&&(Ce=e,ve(e))}async function j(e,t){await ht(e),G(t),Ie(s("Change recorded","\u5DF2\u4FDD\u5B58\u53D8\u66F4"))}function Le(e,t,n,i){M(e,`<p>${t}</p>${u(n,i,"solid")}`)}async function nn(e){let[t,n,i]=e.split(":"),a=Number(n),o=c.desk.pieces.get(n);if(!y&&["print","csv","backup","recovery"].includes(t)){let r=await se("revision");c.stale=r.revision!==c.revision,d(!c.stale,"stale")}switch(t){case"close":Ee();break;case"page":c.page=n,G(),window.scrollTo(0,0);break;case"language":c.zh=!c.zh,Ue();break;case"guide":jt();break;case"reload":await ge(),G();break;case"reset":Le(s("Reset demo","\u91CD\u7F6E\u6F14\u793A"),s("Discard changes in this tab and start again with the photography club.","\u653E\u5F03\u6B64\u6807\u7B7E\u9875\u7684\u53D8\u66F4\uFF0C\u91CD\u65B0\u8F7D\u5165\u6444\u5F71\u793E\u793A\u4F8B\u3002"),"seed",s("Reset this tab","\u91CD\u7F6E\u5F53\u524D\u6807\u7B7E\u9875"));break;case"example":Le(s("Photography club","\u6444\u5F71\u793E"),s("This adds permanent synthetic records to the empty ledger. Download a blank backup first if you want to restore it later.","\u793A\u4F8B\u5C06\u6C38\u4E45\u5199\u5165\u7A7A\u767D\u8BB0\u5F55\u3002\u82E5\u8981\u6062\u590D\u7A7A\u767D\u72B6\u6001\uFF0C\u8BF7\u5148\u4E0B\u8F7D\u7A7A\u767D\u5907\u4EFD\u3002"),"seed",s("Add example data","\u6DFB\u52A0\u793A\u4F8B\u6570\u636E"));break;case"seed":await kt(),c.page="counter",G();break;case"jump":d(y),c.offset=Math.max(c.offset,T(a).start-Date.now()),G(a);break;case"loan":Ce=a,x.clear(),ve(a);break;case"piece":xe(o);break;case"kit":At(c.desk.kits[a-1]);break;case"inspect":Mt(o);break;case"condition":wt(o);break;case"book":Ht(a);break;case"move":qt(T(a));break;case"availability":zt();break;case"details":M(s("Edit details","\u7F16\u8F91\u8D44\u6599"),`<form data-form="details:${a}">${ye(T(a))}${q(s("Save details","\u4FDD\u5B58\u8D44\u6599"))}</form>`);break;case"cancel":Le(s("Cancel booking","\u53D6\u6D88\u9884\u7EA6"),s("Release the entire reservation and retain its history?","\u91CA\u653E\u6B64\u9884\u7EA6\u5168\u90E8\u8BBE\u5907\u5E76\u4FDD\u7559\u5386\u53F2\uFF1F"),"cancelled:"+a,s("Release reservation","\u91CA\u653E\u9884\u7EA6"));break;case"cancelled":await j({type:"cancel",id:a});break;case"swap":$t(T(a),i);break;case"out":await j({type:"out",id:a,codes:[...x]},a);break;case"back":Pe(T(a),i);break;case"print":xt(T(a));break;case"backup":Je(await pe(c.desk),"backup.json");break;case"csv":Je(lt(c.desk,v()),"movements.csv");break;case"recovery":Je((await se("recovery")).data,"previous.json");break;case"restore":await gt(Ye),G(),Ie(s("Ledger restored","\u8BB0\u5F55\u5DF2\u6062\u590D"));break}}async function sn(e){let[t,n,i]=e.dataset.form.split(":"),a=Number(n),o=new FormData(e),r=A(o,"status"),l=A(o,"name");switch(t){case"piece":await j({type:n?"edit":"piece",code:n||Ve(o),name:l,group:A(o,"group")});break;case"condition":c.desk.pieces.get(n)?.status===r?Ee():await j({type:"condition",code:n,status:r});break;case"scan":{e.reset(),yt(T(Ce),Ve(o));break}case"swap":await j({type:"swap",id:a,from:i,to:A(o,"to")});break;case"back":d(r!=="retired"),await j({type:"back",id:a,code:i,status:r},a);break;case"book":await j({type:"book",...Ze(o),...we(o),...$e(o)},c.desk.loans.length+1);break;case"kit":await j({type:"kit",id:a,name:l,codes:$e(o).codes});break;case"move":await j({type:"move",id:a,...we(o)},a);break;case"details":await j({type:"details",id:a,...Ze(o)},a);break}}async function an(e){d(e.size<=Y,"oversizedBackup");try{let t=new TextDecoder("utf-8",{fatal:!0,ignoreBOM:!0}).decode(await e.arrayBuffer()),n=await Q(t,y?1/0:v());Ye=t,Le(s("Replace current ledger?","\u66FF\u6362\u5F53\u524D\u8BB0\u5F55\uFF1F"),s(`Incoming backup contains ${n.pieces.size} pieces, ${n.loans.length} bookings and ${n.events.length} changes. It will replace all ${c.desk.events.length} current changes. `,`\u5907\u4EFD\u5305\u542B ${n.pieces.size} \u4EF6\u8BBE\u5907\u3001${n.loans.length} \u6761\u9884\u7EA6\u548C ${n.events.length} \u6B21\u53D8\u66F4\uFF0C\u5C06\u66FF\u6362\u73B0\u6709\u7684 ${c.desk.events.length} \u6B21\u53D8\u66F4\u3002`)+(y?s("The current tab cannot undo this.","\u6B64\u6807\u7B7E\u9875\u65E0\u6CD5\u64A4\u9500\u3002"):s("The server retains only the most recent pre-restore copy.","\u670D\u52A1\u5668\u53EA\u4FDD\u7559\u6700\u8FD1\u4E00\u6B21\u6062\u590D\u524D\u7684\u526F\u672C\u3002")),"restore",s("Replace ledger","\u66FF\u6362\u8BB0\u5F55"))}catch{throw Error("invalid")}}async function Xe(e){if(!c.busy){c.busy=!0;try{await e()}catch(t){Be(t)}finally{c.busy=!1}}}document.addEventListener("click",e=>{let t=e.target.closest("button[data-act]");t&&Xe(()=>nn(t.dataset.act))});k.addEventListener("cancel",e=>{e.preventDefault(),c.busy||Ee()});function Qe(e,t){let n=e.target;n instanceof HTMLInputElement&&n.name==="code"&&t&&/[\r\n]/.test(t)&&(e.preventDefault(),n.value="",Be(Error("code")))}k.addEventListener("beforeinput",e=>Qe(e,e.data));k.addEventListener("paste",e=>Qe(e,e.clipboardData?.getData("text/plain")));k.addEventListener("drop",e=>Qe(e,e.dataTransfer?.getData("text/plain")));k.addEventListener("submit",e=>{e.preventDefault(),Xe(()=>sn(e.target))});document.addEventListener("input",e=>{let t=e.target;t.type==="search"?Fe(t.value):t.form&&["codes","kits","start","end"].includes(t.name)&&Me(t.form)});document.addEventListener("change",e=>{let t=e.target;if(t.type==="file"&&t.files?.length){let n=t.files[0];t.value="",Xe(()=>an(n))}if(t.name==="to"&&Oe(v()),t.name==="stage"){t.checked?x.add(t.value):x.delete(t.value);let n=T(Ce).items.length;k.querySelector('[data-act^="out:"]').disabled=n!==x.size,k.querySelector("#tally").textContent=x.size+" / "+n}});var Se=!1,We=!1;async function It(e=""){try{if(y)await ge();else if(!await ft(e))return;G()}catch(i){if(We)return;N.textContent="GearTern \xB7 "+oe(i),c.zh=!0,N.append(document.createElement("br"),oe(i)),c.zh=!1;return}if(We)return;We=!0;let t=v();function n(){if(document.hidden||c.busy)return;let i=v(),a=Math.min(t,i),o=Math.max(t,i),r=l=>a<l&&l<=o;if(!(Math.floor(t/6e4)===Math.floor(i/6e4)&&!c.desk.loans.some(l=>r(l.start)||r(l.end))))if(t=i,k.open){Se=!0;let l=k.querySelector("form");l&&Me(l),Oe(i)}else Ge(i)}document.addEventListener("visibilitychange",n),setInterval(async()=>{if(document.hidden||c.busy)return;let i=c.revision;if(n(),y)return;let a=document.querySelector("#sync");try{let o=await se("revision");if(c.busy||i!==c.revision)return;c.stale=o.revision!==i;let r=c.stale?oe(Error("stale"))+u("reload",s("Reload ledger","\u91CD\u65B0\u8F7D\u5165")):"";O(a,r)}catch{a.textContent=s("Disconnected. Reopen the server link to verify changes.","\u8FDE\u63A5\u4E2D\u65AD\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u670D\u52A1\u5668\u94FE\u63A5\u6838\u5BF9\u53D8\u66F4\u3002")}},4e3)}if(y)It();else{let t=function(){let n=mt();e=e.then(()=>It(n))};on=t;let e=Promise.resolve();window.addEventListener("hashchange",t),t()}var on;})();
+</script></body></html>
